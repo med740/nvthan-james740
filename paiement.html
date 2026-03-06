@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velocity — Finaliser ma commande</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--black:#060809;--dark:#0c0f0f;--card:#111614;--card2:#141a16;--border:#1e2822;--green:#00ff7f;--green-dim:#00cc64;--red:#ff2d2d;--white:#f0fff5;--muted:#6b8c78;--wave:#00b4ff;--orange:#ff8c00;--font-display:'Bebas Neue',sans-serif;--font-body:'DM Sans',sans-serif}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--black);color:var(--white);font-family:var(--font-body);min-height:100vh;overflow-x:hidden;cursor:none}
+    .cursor{width:14px;height:14px;background:var(--green);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s,width .2s,height .2s;box-shadow:0 0 20px var(--green)}
+    .cursor.big{width:38px;height:38px;background:transparent;border:2px solid var(--green)}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.35}
+    /* Sneaker bg */
+    .bg-sneaker{position:fixed;inset:0;background-image:url('sneaker.jpg');background-size:cover;background-position:center right;background-repeat:no-repeat;pointer-events:none;z-index:0;opacity:.07;mask-image:radial-gradient(ellipse 80% 90% at 85% 50%,black 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 80% 90% at 85% 50%,black 10%,transparent 70%)}
+    .bg-grid{position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.25;pointer-events:none;z-index:0}
+    /* HEADER */
+    header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(6,8,9,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+    .logo{font-family:var(--font-display);font-size:1.8rem;letter-spacing:.12em;color:var(--green);text-shadow:0 0 24px var(--green);text-decoration:none}
+    .logo span{color:var(--red)}
+    .header-back{display:flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+    .header-back:hover{color:var(--green)}
+    .secure-badge{display:flex;align-items:center;gap:.5rem;font-size:.7rem;color:var(--muted);letter-spacing:.08em}
+    .secure-badge::before{content:'🔒'}
+    /* LAYOUT */
+    .checkout-wrap{max-width:1100px;margin:0 auto;padding:3rem 2rem 5rem;display:grid;grid-template-columns:1fr 400px;gap:2.5rem;position:relative;z-index:1;align-items:start}
+    .section-title{font-family:var(--font-display);font-size:1.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--white);margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem}
+    .section-title .num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--red));color:var(--black);font-size:.9rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-body);font-weight:700}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2rem;margin-bottom:1.5rem}
+    /* FIELDS */
+    .field-group{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+    .field-group.full{grid-template-columns:1fr}
+    .field-group.trio{grid-template-columns:1fr 1fr 1fr}
+    .field{display:flex;flex-direction:column;gap:.4rem}
+    .field label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .field input,.field select{background:#0a1410;border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;color:var(--white);font-family:var(--font-body);font-size:.95rem;transition:border-color .2s,box-shadow .2s;outline:none;width:100%}
+    .field input::placeholder{color:var(--muted)}
+    .field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,255,127,.12)}
+    .field input.error{border-color:var(--red)}
+    .field-error{font-size:.72rem;color:var(--red);min-height:1rem}
+    .field select option{background:var(--dark)}
+    /* PAYMENT TABS */
+    .pay-tabs{display:flex;gap:.8rem;margin-bottom:1.5rem}
+    .pay-tab{flex:1;padding:1.2rem;background:#0a1410;border:2px solid var(--border);border-radius:12px;cursor:none;display:flex;flex-direction:column;align-items:center;gap:.5rem;transition:border-color .2s,background .2s;position:relative}
+    .pay-tab:hover{border-color:rgba(0,255,127,.3)}
+    .pay-tab.active-tab{border-color:var(--green);background:rgba(0,255,127,.06);box-shadow:0 0 20px rgba(0,255,127,.1)}
+    .pay-tab.active-tab::after{content:'✓';position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:var(--green);color:var(--black);font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+    .pay-tab.wave-tab.active-tab{border-color:var(--wave);background:rgba(0,180,255,.06)}
+    .pay-tab.wave-tab.active-tab::after{background:var(--wave)}
+    .pay-tab.orange-tab.active-tab{border-color:var(--orange);background:rgba(255,140,0,.06)}
+    .pay-tab.orange-tab.active-tab::after{background:var(--orange)}
+    .pay-tab-icon{font-size:2rem}
+    .pay-tab-name{font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+    .pay-tab-sub{font-size:.6rem;color:var(--muted);text-align:center}
+    /* PAYMENT PANELS */
+    .pay-panel{display:none}
+    .pay-panel.active{display:block}
+    /* Wave panel */
+    .wave-panel-inner{background:rgba(0,180,255,.05);border:1px solid rgba(0,180,255,.2);border-radius:10px;padding:1.5rem}
+    .wave-title{font-family:var(--font-display);font-size:1.3rem;color:var(--wave);letter-spacing:.06em;margin-bottom:1rem}
+    .wave-steps{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.2rem}
+    .wave-step{display:flex;align-items:center;gap:.8rem;font-size:.85rem;color:var(--muted)}
+    .wave-step-num{width:24px;height:24px;border-radius:50%;background:var(--wave);color:var(--black);font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .wave-step strong{color:var(--white)}
+    .phone-input-wrap{background:#0a1410;border:1px solid rgba(0,180,255,.3);border-radius:8px;padding:.85rem 1rem;display:flex;align-items:center;gap:.8rem;margin-top:1rem}
+    .phone-flag{font-size:1.2rem}
+    .phone-prefix{color:var(--wave);font-weight:700;font-size:.9rem}
+    .phone-input{flex:1;background:none;border:none;outline:none;color:var(--white);font-family:var(--font-body);font-size:.95rem}
+    .phone-input::placeholder{color:var(--muted)}
+    /* Orange Money panel */
+    .orange-panel-inner{background:rgba(255,140,0,.05);border:1px solid rgba(255,140,0,.2);border-radius:10px;padding:1.5rem}
+    .orange-title{font-family:var(--font-display);font-size:1.3rem;color:var(--orange);letter-spacing:.06em;margin-bottom:1rem}
+    /* Cash panel */
+    .cash-panel-inner{background:rgba(0,255,127,.04);border:1px solid rgba(0,255,127,.15);border-radius:10px;padding:1.5rem}
+    .cash-title{font-family:var(--font-display);font-size:1.3rem;color:var(--green);letter-spacing:.06em;margin-bottom:1rem}
+    .cash-info{font-size:.85rem;color:var(--muted);line-height:1.7}
+    .cash-info strong{color:var(--white)}
+    /* CTA */
+    .btn-pay{width:100%;padding:1.2rem;background:linear-gradient(90deg,var(--green),#00e070);color:var(--black);font-family:var(--font-display);font-size:1.5rem;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:8px;cursor:none;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:1.2rem}
+    .btn-pay.wave-pay{background:linear-gradient(90deg,#0099dd,var(--wave))}
+    .btn-pay.orange-pay{background:linear-gradient(90deg,#e07000,var(--orange))}
+    .btn-pay::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .4s}
+    .btn-pay:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(0,255,127,.5)}
+    .btn-pay:hover::before{left:140%}
+    .btn-pay:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+    .spinner{width:20px;height:20px;border:3px solid rgba(0,0,0,.3);border-top-color:var(--black);border-radius:50%;animation:spin .7s linear infinite;display:none}
+    .btn-pay.loading .spinner{display:block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    /* SUMMARY */
+    .summary-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;position:sticky;top:90px}
+    .summary-title{font-family:var(--font-display);font-size:1.4rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem;color:var(--white)}
+    .product-recap{display:flex;align-items:center;gap:1.2rem;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1.5rem}
+    .product-info{flex:1}
+    .product-edition{font-size:.7rem;color:var(--green);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+    .product-name{font-family:var(--font-display);font-size:1.1rem;letter-spacing:.06em;color:var(--white)}
+    .product-size{font-size:.8rem;color:var(--muted)}
+    .product-size span{color:var(--white);font-weight:700}
+    .product-price-tag{font-family:var(--font-display);font-size:1.5rem;color:var(--green);line-height:1;white-space:nowrap}
+    .price-lines{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.2rem}
+    .price-line{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--muted)}
+    .price-line.total{color:var(--white);font-weight:700;font-size:1rem;padding-top:.8rem;border-top:1px solid var(--border)}
+    .price-line.total .val{color:var(--green);font-family:var(--font-display);font-size:1.4rem;white-space:nowrap}
+    .price-free{color:var(--green);font-weight:700}
+    .urgency-strip{background:rgba(255,45,45,.07);border:1px solid rgba(255,45,45,.2);border-radius:8px;padding:.9rem 1rem;font-size:.78rem;color:var(--white);display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem;animation:urge 3s ease-in-out infinite}
+    @keyframes urge{0%,100%{border-color:rgba(255,45,45,.2)}50%{border-color:rgba(255,45,45,.5)}}
+    .urgency-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;box-shadow:0 0 8px var(--red);animation:blink 1s step-end infinite}
+    @keyframes blink{50%{opacity:0}}
+    .trust-list{display:flex;flex-direction:column;gap:.6rem}
+    .trust-item{display:flex;align-items:center;gap:.7rem;font-size:.78rem;color:var(--muted)}
+    .trust-item::before{content:'✓';color:var(--green);font-weight:900;flex-shrink:0}
+    /* SUCCESS */
+    .success-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(6,8,9,.97);align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:1.5rem;padding:2rem}
+    .success-overlay.show{display:flex}
+    .success-icon{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--green),#00e070);display:flex;align-items:center;justify-content:center;font-size:2.8rem;box-shadow:0 0 60px rgba(0,255,127,.5);animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+    .success-title{font-family:var(--font-display);font-size:clamp(2rem,6vw,4rem);letter-spacing:.06em;text-transform:uppercase}
+    .success-title span{color:var(--green)}
+    .success-sub{color:var(--muted);max-width:460px;line-height:1.7}
+    .success-order{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 2rem;font-size:.85rem;color:var(--muted)}
+    .success-order strong{color:var(--green)}
+    .btn-home{display:inline-flex;align-items:center;gap:.7rem;background:transparent;color:var(--green);border:1px solid var(--green);border-radius:6px;padding:.9rem 2.5rem;font-family:var(--font-display);font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase;cursor:none;text-decoration:none;transition:background .2s,color .2s}
+    .btn-home:hover{background:var(--green);color:var(--black)}
+    /* RESPONSIVE */
+    @media(max-width:820px){
+      .checkout-wrap{grid-template-columns:1fr;padding:2rem 1rem 4rem}
+      .summary-card{position:static;order:-1}
+      .field-group{grid-template-columns:1fr}
+      .field-group.trio{grid-template-columns:1fr 1fr}
+      header{padding:.8rem 1.2rem}
+      .pay-tabs{flex-wrap:wrap}
+      body{cursor:auto}
+      .cursor{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="bg-sneaker" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- SUCCESS OVERLAY -->
+  <div class="success-overlay" id="success-overlay" role="dialog" aria-modal="true">
+    <div class="success-icon">✓</div>
+    <h1 class="success-title">COMMANDE <span>CONFIRMÉE</span></h1>
+    <p class="success-sub">Votre Velocity Aero-Green 1.0 est réservée ! Vous recevrez une confirmation sur WhatsApp ou par SMS avec les détails de livraison.</p>
+    <div class="success-order">
+      Commande <strong id="order-ref">#VLX-000000</strong> · Livraison estimée : <strong id="delivery-zone">24–48h</strong>
+    </div>
+    <a href="index.html" class="btn-home">← Retour à la boutique</a>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <a href="index.html" class="logo">VELOCITY<span>.</span></a>
+    <div class="secure-badge">Paiement sécurisé</div>
+    <a href="index.html" class="header-back">← Retour</a>
+  </header>
+
+  <div class="checkout-wrap">
+    <!-- LEFT : FORMULAIRE -->
+    <div>
+      <!-- 1. Coordonnées -->
+      <div class="card">
+        <div class="section-title"><span class="num">1</span> Vos coordonnées</div>
+        <div class="field-group">
+          <div class="field">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" placeholder="Mohamed" autocomplete="given-name" />
+            <span class="field-error" id="err-prenom"></span>
+          </div>
+          <div class="field">
+            <label for="nom">Nom de famille</label>
+            <input type="text" id="nom" placeholder="Ndiaye" autocomplete="family-name" />
+            <span class="field-error" id="err-nom"></span>
+          </div>
+        </div>
+        <div class="field-group full">
+          <div class="field">
+            <label for="telephone">Téléphone (WhatsApp de préférence)</label>
+            <input type="tel" id="telephone" placeholder="+221 77 000 00 00" autocomplete="tel" />
+            <span class="field-error" id="err-telephone"></span>
+          </div>
+        </div>
+        <div class="field-group full">
+          <div class="field">
+            <label for="email">Email (optionnel)</label>
+            <input type="email" id="email" placeholder="mohamed@gmail.com" autocomplete="email" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Livraison -->
+      <div class="card">
+        <div class="section-title"><span class="num">2</span> Adresse de livraison</div>
+        <div class="field-group full">
+          <div class="field">
+            <label for="adresse">Adresse complète</label>
+            <input type="text" id="adresse" placeholder="Villa 12, Rue 10 x 11, Point E" />
+            <span class="field-error" id="err-adresse"></span>
+          </div>
+        </div>
+        <div class="field-group">
+          <div class="field">
+            <label for="quartier">Quartier</label>
+            <select id="quartier">
+              <optgroup label="Dakar — Livraison gratuite 24h">
+                <option value="point-e" selected>Point E</option>
+                <option value="sacre-coeur">Sacré-Cœur</option>
+                <option value="mermoz">Mermoz</option>
+                <option value="almadies">Almadies</option>
+                <option value="plateau">Plateau</option>
+                <option value="fann">Fann Résidence</option>
+                <option value="ngor">Ngor / Virage</option>
+                <option value="ouakam">Ouakam</option>
+                <option value="yoff">Yoff</option>
+                <option value="grand-dakar">Grand Dakar</option>
+                <option value="medina">Médina</option>
+              </optgroup>
+              <optgroup label="Banlieue — 48h / 2 000 FCFA">
+                <option value="pikine">Pikine</option>
+                <option value="guediawaye">Guédiawaye</option>
+                <option value="rufisque">Rufisque</option>
+              </optgroup>
+              <optgroup label="Régions — 3-5j / à partir de 3 000 FCFA">
+                <option value="thies">Thiès</option>
+                <option value="saint-louis">Saint-Louis</option>
+                <option value="ziguinchor">Ziguinchor</option>
+                <option value="kaolack">Kaolack</option>
+                <option value="touba">Touba</option>
+                <option value="autre">Autre région</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ville">Ville</label>
+            <input type="text" id="ville" placeholder="Dakar" value="Dakar" />
+          </div>
+        </div>
+        <div class="field-group full">
+          <div class="field">
+            <label for="instructions">Instructions de livraison (optionnel)</label>
+            <input type="text" id="instructions" placeholder="Ex: Appeler avant de venir, code portail : 1234" />
+          </div>
+        </div>
+        <div style="margin-top:.5rem;padding:.8rem 1rem;background:rgba(0,255,127,.05);border:1px solid rgba(0,255,127,.15);border-radius:8px;font-size:.78rem;color:var(--muted)" id="delivery-info">
+          📍 <strong style="color:var(--green)">Point E</strong> — Livraison gratuite sous 24h
+        </div>
+      </div>
+
+      <!-- 3. Paiement -->
+      <div class="card">
+        <div class="section-title"><span class="num">3</span> Mode de paiement</div>
+
+        <div class="pay-tabs" role="tablist">
+          <button class="pay-tab wave-tab active-tab" id="tab-wave" role="tab" aria-selected="true">
+            <span class="pay-tab-icon">💙</span>
+            <span class="pay-tab-name">Wave</span>
+            <span class="pay-tab-sub">Rapide & gratuit</span>
+          </button>
+          <button class="pay-tab orange-tab" id="tab-orange" role="tab" aria-selected="false">
+            <span class="pay-tab-icon">🟠</span>
+            <span class="pay-tab-name">Orange Money</span>
+            <span class="pay-tab-sub">Simple & sécurisé</span>
+          </button>
+          <button class="pay-tab" id="tab-cash" role="tab" aria-selected="false">
+            <span class="pay-tab-icon">💵</span>
+            <span class="pay-tab-name">Cash livraison</span>
+            <span class="pay-tab-sub">Payer à la réception</span>
+          </button>
+        </div>
+
+        <!-- WAVE PANEL -->
+        <div class="pay-panel active" id="panel-wave">
+          <div class="wave-panel-inner">
+            <div class="wave-title">💙 Paiement Wave</div>
+            <div class="wave-steps">
+              <div class="wave-step"><span class="wave-step-num">1</span><span>Entrez votre numéro Wave ci-dessous</span></div>
+              <div class="wave-step"><span class="wave-step-num">2</span><span>Cliquez <strong>"Payer avec Wave"</strong></span></div>
+              <div class="wave-step"><span class="wave-step-num">3</span><span>Confirmez le paiement de <strong>159 000 FCFA</strong> dans votre appli Wave</span></div>
+            </div>
+            <label style="font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.4rem">Votre numéro Wave</label>
+            <div class="phone-input-wrap">
+              <span class="phone-flag">🇸🇳</span>
+              <span class="phone-prefix">+221</span>
+              <input type="tel" class="phone-input" id="wave-phone" placeholder="77 000 00 00" />
+            </div>
+          </div>
+          <button class="btn-pay wave-pay" id="btn-wave">
+            <div class="spinner"></div>
+            <span class="btn-text">💙 PAYER 159 000 FCFA — WAVE</span>
+          </button>
+        </div>
+
+        <!-- ORANGE MONEY PANEL -->
+        <div class="pay-panel" id="panel-orange">
+          <div class="orange-panel-inner">
+            <div class="orange-title">🟠 Paiement Orange Money</div>
+            <div class="wave-steps">
+              <div class="wave-step"><span class="wave-step-num" style="background:var(--orange)">1</span><span>Entrez votre numéro Orange ci-dessous</span></div>
+              <div class="wave-step"><span class="wave-step-num" style="background:var(--orange)">2</span><span>Cliquez <strong>"Payer avec Orange Money"</strong></span></div>
+              <div class="wave-step"><span class="wave-step-num" style="background:var(--orange)">3</span><span>Composez <strong>#144#</strong> sur votre téléphone Orange pour confirmer</span></div>
+            </div>
+            <label style="font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.4rem;margin-top:1rem">Votre numéro Orange</label>
+            <div class="phone-input-wrap" style="border-color:rgba(255,140,0,.3)">
+              <span class="phone-flag">🇸🇳</span>
+              <span class="phone-prefix" style="color:var(--orange)">+221</span>
+              <input type="tel" class="phone-input" id="orange-phone" placeholder="77 000 00 00" />
+            </div>
+          </div>
+          <button class="btn-pay orange-pay" id="btn-orange">
+            <div class="spinner"></div>
+            <span class="btn-text">🟠 PAYER 159 000 FCFA — ORANGE MONEY</span>
+          </button>
+        </div>
+
+        <!-- CASH PANEL -->
+        <div class="pay-panel" id="panel-cash">
+          <div class="cash-panel-inner">
+            <div class="cash-title">💵 Paiement à la livraison</div>
+            <div class="cash-info">
+              Vous payez <strong>159 000 FCFA en espèces</strong> directement au livreur à la réception de votre colis.<br><br>
+              ✅ <strong>Aucun paiement anticipé</strong> requis<br>
+              ✅ Disponible sur <strong>Dakar, Thiès, Saint-Louis</strong><br>
+              ✅ Préparez la monnaie exacte si possible<br><br>
+              <span style="color:var(--red)">⚠️ Non disponible pour les commandes hors Sénégal</span>
+            </div>
+          </div>
+          <button class="btn-pay" id="btn-cash">
+            <div class="spinner"></div>
+            <span class="btn-text">💵 CONFIRMER — PAYER À LA LIVRAISON</span>
+          </button>
+        </div>
+
+        <p style="font-size:.7rem;color:var(--muted);text-align:center;margin-top:.8rem">En confirmant, vous acceptez nos <a href="#" style="color:var(--green)">CGV</a> et notre <a href="#" style="color:var(--green)">politique de confidentialité</a>.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT : RÉCAPITULATIF -->
+    <aside>
+      <div class="summary-card">
+        <div class="summary-title">Ma commande</div>
+        <div class="product-recap">
+          <img src="9e3a33b07fbec3b8025538a4aa3e3c57.jpg" alt="Velocity Aero-Green 1.0" width="80" height="96" style="border-radius:8px;object-fit:cover;flex-shrink:0" />
+          <div class="product-info">
+            <div class="product-edition">Édition limitée · N°<span id="item-num">—</span>/500</div>
+            <div class="product-name">AERO-GREEN 1.0</div>
+            <div class="product-size">Pointure EU : <span id="recap-size">--</span></div>
+          </div>
+          <div class="product-price-tag">159K<br><span style="font-size:.8rem;color:var(--muted)">FCFA</span></div>
+        </div>
+
+        <div class="urgency-strip">
+          <div class="urgency-dot"></div>
+          <span><strong id="recap-stock">500</strong> paires restantes — Commandez vite !</span>
+        </div>
+
+        <div class="price-lines">
+          <div class="price-line"><span>Aero-Green 1.0 × 1</span><span>159 000 FCFA</span></div>
+          <div class="price-line"><span>Livraison</span><span class="price-free" id="recap-livraison">GRATUITE</span></div>
+          <div class="price-line"><span>Taxes</span><span>incluses</span></div>
+          <div class="price-line total"><span>Total</span><span class="val" id="recap-total">159 000 FCFA</span></div>
+        </div>
+
+        <div class="trust-list">
+          <div class="trust-item">Wave & Orange Money acceptés</div>
+          <div class="trust-item">Cash à la livraison disponible</div>
+          <div class="trust-item">Livraison Dakar 24h</div>
+          <div class="trust-item">Retour gratuit 30 jours</div>
+          <div class="trust-item">Certificat d'authenticité inclus</div>
+          <div class="trust-item">Support WhatsApp 7j/7</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+  (function(){
+    // Cursor
+    const cursor=document.getElementById('cursor');
+    document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
+    document.querySelectorAll('button,a,input,select').forEach(el=>{el.addEventListener('mouseenter',()=>cursor.classList.add('big'));el.addEventListener('mouseleave',()=>cursor.classList.remove('big'))});
+
+    // Params
+    const params=new URLSearchParams(window.location.search);
+    const size=params.get('size')||localStorage.getItem('vl_size')||'42';
+    const stockVal=params.get('stock')||localStorage.getItem('vl_stock')||'500';
+    document.getElementById('recap-size').textContent=size;
+    document.getElementById('recap-stock').textContent=stockVal;
+    document.getElementById('item-num').textContent=Math.floor(Math.random()*500)+1;
+
+    // Delivery info per quartier
+    const deliveryData={
+      'point-e':     {label:'Point E',         delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'sacre-coeur': {label:'Sacré-Cœur',      delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'mermoz':      {label:'Mermoz',           delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'almadies':    {label:'Almadies',         delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'plateau':     {label:'Plateau',          delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'fann':        {label:'Fann Résidence',   delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'ngor':        {label:'Ngor / Virage',    delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'ouakam':      {label:'Ouakam',           delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'yoff':        {label:'Yoff',             delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'grand-dakar': {label:'Grand Dakar',      delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'medina':      {label:'Médina',           delay:'24h',  frais:'Gratuit',    total:'159 000 FCFA'},
+      'pikine':      {label:'Pikine',           delay:'48h',  frais:'2 000 FCFA', total:'161 000 FCFA'},
+      'guediawaye':  {label:'Guédiawaye',       delay:'48h',  frais:'2 000 FCFA', total:'161 000 FCFA'},
+      'rufisque':    {label:'Rufisque',         delay:'48h',  frais:'2 000 FCFA', total:'161 000 FCFA'},
+      'thies':       {label:'Thiès',            delay:'2-3j', frais:'3 000 FCFA', total:'162 000 FCFA'},
+      'saint-louis': {label:'Saint-Louis',      delay:'3-4j', frais:'5 000 FCFA', total:'164 000 FCFA'},
+      'ziguinchor':  {label:'Ziguinchor',       delay:'4-5j', frais:'5 000 FCFA', total:'164 000 FCFA'},
+      'kaolack':     {label:'Kaolack',          delay:'3-4j', frais:'4 000 FCFA', total:'163 000 FCFA'},
+      'touba':       {label:'Touba',            delay:'3-4j', frais:'4 000 FCFA', total:'163 000 FCFA'},
+      'autre':       {label:'Autre région',     delay:'5-7j', frais:'6 000 FCFA', total:'165 000 FCFA'},
+    };
+    document.getElementById('quartier').addEventListener('change',function(){
+      const d=deliveryData[this.value]||deliveryData['point-e'];
+      document.getElementById('delivery-info').innerHTML=
+        '📍 <strong style="color:var(--green)">'+d.label+'</strong> — Livraison '+d.delay+' · Frais : <strong style="color:'+(d.frais==='Gratuit'?'var(--green)':'var(--white)')+'">'+d.frais+'</strong>';
+      document.getElementById('recap-livraison').textContent=d.frais==='Gratuit'?'GRATUITE':d.frais;
+      document.getElementById('recap-livraison').style.color=d.frais==='Gratuit'?'var(--green)':'var(--white)';
+      document.getElementById('recap-total').textContent=d.total;
+    });
+
+    // Payment tabs
+    const tabs=[
+      {tab:'tab-wave',   panel:'panel-wave',   btn:'btn-wave',   cls:'wave-pay'},
+      {tab:'tab-orange', panel:'panel-orange', btn:'btn-orange', cls:'orange-pay'},
+      {tab:'tab-cash',   panel:'panel-cash',   btn:'btn-cash',   cls:''},
+    ];
+    tabs.forEach(({tab,panel})=>{
+      document.getElementById(tab).addEventListener('click',()=>{
+        tabs.forEach(t=>{
+          document.getElementById(t.tab).classList.remove('active-tab','wave-tab','orange-tab');
+          document.getElementById(t.tab).setAttribute('aria-selected','false');
+          document.getElementById(t.panel).classList.remove('active');
+        });
+        const el=document.getElementById(tab);
+        el.classList.add('active-tab');
+        if(tab==='tab-wave') el.classList.add('wave-tab');
+        if(tab==='tab-orange') el.classList.add('orange-tab');
+        el.setAttribute('aria-selected','true');
+        document.getElementById(panel).classList.add('active');
+      });
+    });
+
+    // Validation
+    function validateForm(){
+      let ok=true;
+      [
+        {id:'prenom',   errId:'err-prenom',   msg:'Prénom requis'},
+        {id:'nom',      errId:'err-nom',      msg:'Nom requis'},
+        {id:'telephone',errId:'err-telephone',msg:'Téléphone requis'},
+        {id:'adresse',  errId:'err-adresse',  msg:'Adresse requise'},
+      ].forEach(f=>{
+        const el=document.getElementById(f.id),err=document.getElementById(f.errId);
+        if(el && err){
+          if(!el.value.trim()){err.textContent=f.msg;el.classList.add('error');ok=false}
+          else{err.textContent='';el.classList.remove('error')}
+        }
+      });
+      return ok;
+    }
+    document.querySelectorAll('input').forEach(inp=>{
+      inp.addEventListener('input',()=>{
+        inp.classList.remove('error');
+        const err=document.getElementById('err-'+inp.id);if(err)err.textContent='';
+      });
+    });
+
+    // Success
+    function showSuccess(method){
+      const ref='VLX-'+Math.random().toString(36).slice(2,8).toUpperCase();
+      document.getElementById('order-ref').textContent='#'+ref;
+      const q=document.getElementById('quartier').value;
+      const d=deliveryData[q]||deliveryData['point-e'];
+      document.getElementById('delivery-zone').textContent=d.delay+' — '+d.label;
+      document.getElementById('success-overlay').classList.add('show');
+      document.body.style.overflow='hidden';
+    }
+
+    // Simulate payment
+    function simulatePay(btnId, method){
+      if(!validateForm())return;
+      const btn=document.getElementById(btnId);
+      btn.classList.add('loading');btn.disabled=true;
+      setTimeout(()=>{btn.classList.remove('loading');btn.disabled=false;showSuccess(method)},2200);
+    }
+
+    document.getElementById('btn-wave').addEventListener('click',()=>simulatePay('btn-wave','wave'));
+    document.getElementById('btn-orange').addEventListener('click',()=>simulatePay('btn-orange','orange'));
+    document.getElementById('btn-cash').addEventListener('click',()=>simulatePay('btn-cash','cash'));
+  })();
+  </script>
+</body>
+</html>

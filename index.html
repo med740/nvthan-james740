@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Velocity Aero-Green 1.0 — Édition limitée 500 paires. Paiement Wave & Orange Money. Livraison Dakar 24h." />
+  <title>Velocity Aero-Green 1.0 — Drop Officiel Dakar</title>
+  <script type="application/ld+json">{"@context":"https://schema.org/","@type":"Product","name":"Velocity Aero-Green 1.0","brand":{"@type":"Brand","name":"Velocity"},"offers":{"@type":"Offer","priceCurrency":"XOF","price":"159000","availability":"https://schema.org/LimitedAvailability"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--black:#060809;--dark:#0c0f0f;--card:#111614;--border:#1e2822;--green:#00ff7f;--green-dim:#00cc64;--red:#ff2d2d;--red-dim:#cc1a1a;--white:#f0fff5;--muted:#6b8c78;--font-display:'Bebas Neue',sans-serif;--font-body:'DM Sans',sans-serif}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--black);color:var(--white);font-family:var(--font-body);overflow-x:hidden;cursor:none}
+    .cursor{width:14px;height:14px;background:var(--green);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s,width .2s,height .2s;box-shadow:0 0 20px var(--green)}
+    .cursor.expanded{width:40px;height:40px;background:transparent;border:2px solid var(--green)}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+    body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);pointer-events:none;z-index:0;animation:grid-drift 20s linear infinite}
+    @keyframes grid-drift{from{background-position:0 0}to{background-position:60px 60px}}
+    /* HEADER */
+    header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:rgba(6,8,9,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .logo{font-family:var(--font-display);font-size:1.8rem;letter-spacing:.12em;color:var(--green);text-shadow:0 0 24px var(--green)}
+    .logo span{color:var(--red)}
+    .nav-badge{background:linear-gradient(90deg,var(--green),var(--red));color:var(--black);font-size:.65rem;font-weight:700;letter-spacing:.1em;padding:.3rem .8rem;border-radius:2px;text-transform:uppercase;animation:pulse-badge 2s infinite}
+    @keyframes pulse-badge{0%,100%{box-shadow:0 0 0 0 rgba(0,255,127,.5)}50%{box-shadow:0 0 0 8px rgba(0,255,127,0)}}
+    /* HERO */
+    .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding:7rem 4rem 4rem;position:relative;overflow:hidden}
+    .hero-glow{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(0,255,127,.1) 0%,rgba(255,45,45,.06) 50%,transparent 70%);right:-100px;top:50%;transform:translateY(-50%);pointer-events:none}
+    .hero-copy{position:relative;z-index:2}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem}
+    .hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--red)}
+    h1{font-family:var(--font-display);font-size:clamp(3.5rem,8vw,7rem);line-height:.92;letter-spacing:.04em;text-transform:uppercase;color:var(--white);margin-bottom:1.5rem}
+    h1 .ag{color:var(--green);display:block;text-shadow:0 0 40px var(--green)}
+    h1 .ar{color:var(--red);display:block;text-shadow:0 0 40px var(--red)}
+    .hero-desc{font-size:1rem;line-height:1.7;color:var(--muted);max-width:420px;margin-bottom:2.5rem}
+    .hero-desc strong{color:var(--white)}
+    .price-tag{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+    .price-amount{font-family:var(--font-display);font-size:3rem;color:var(--white)}
+    .price-currency{font-size:1rem;color:var(--muted)}
+    .price-note{font-size:.75rem;color:var(--green);letter-spacing:.05em}
+    .size-label{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+    .size-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+    .size-btn{width:48px;height:48px;background:var(--card);border:1px solid var(--border);color:var(--white);font-family:var(--font-body);font-size:.85rem;border-radius:6px;cursor:none;transition:all .2s}
+    .size-btn:hover,.size-btn:focus{border-color:var(--green);color:var(--green);box-shadow:0 0 12px rgba(0,255,127,.3);outline:2px solid var(--green);outline-offset:2px}
+    .size-btn.selected{background:var(--green);color:var(--black);font-weight:700;border-color:var(--green)}
+    .hero-action{display:flex;flex-direction:column;gap:1rem}
+    .btn-reserve{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;background:linear-gradient(90deg,var(--green),#00e070);color:var(--black);font-family:var(--font-display);font-size:1.3rem;letter-spacing:.1em;text-transform:uppercase;padding:1.1rem 2.8rem;border:none;border-radius:4px;cursor:none;width:100%;max-width:400px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+    .btn-reserve::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .4s}
+    .btn-reserve:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(0,255,127,.5)}
+    .btn-reserve:hover::before{left:140%}
+    .pay-badges{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+    .pay-badge{display:flex;align-items:center;gap:.4rem;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.4rem .9rem;font-size:.72rem;color:var(--muted)}
+    .pay-badge.wave{border-color:rgba(0,180,255,.3);color:#00b4ff}
+    .pay-badge.orange{border-color:rgba(255,140,0,.3);color:#ff8c00}
+    /* GALLERY */
+    .hero-visual{position:relative;z-index:2;display:flex;align-items:center;justify-content:center}
+    .gallery-wrap{display:flex;flex-direction:column;gap:1.2rem;align-items:center;width:100%}
+    .gallery-main{position:relative;width:100%;max-width:500px;border-radius:20px;overflow:hidden;border:1px solid rgba(0,255,127,.3);box-shadow:0 0 70px rgba(0,255,127,.15),0 0 40px rgba(255,45,45,.08),0 30px 80px rgba(0,0,0,.7);animation:float 4s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+    .gallery-main img{width:100%;display:block;transition:transform .6s}
+    .gallery-main:hover img{transform:scale(1.04)}
+    .gallery-main::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,127,.06) 0%,transparent 50%,rgba(255,45,45,.05) 100%);pointer-events:none}
+    .gallery-badge{position:absolute;top:14px;left:14px;z-index:2;background:linear-gradient(90deg,var(--green),var(--red));color:var(--black);font-size:.62rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .8rem;border-radius:3px;display:flex;align-items:center;gap:.4rem}
+    .gallery-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--black);animation:blink 1s step-end infinite}
+    @keyframes blink{50%{opacity:0}}
+    .gallery-num{position:absolute;bottom:14px;right:14px;z-index:2;background:rgba(6,8,9,.8);border:1px solid rgba(0,255,127,.3);border-radius:4px;padding:.3rem .7rem;font-size:.7rem;color:var(--green);letter-spacing:.08em;backdrop-filter:blur(8px)}
+    .gallery-thumbs{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+    .thumb{width:74px;height:74px;border-radius:10px;overflow:hidden;border:2px solid var(--border);cursor:none;transition:border-color .2s,transform .2s;position:relative}
+    .thumb.active{border-color:var(--green);box-shadow:0 0 14px rgba(0,255,127,.4)}
+    .thumb:hover{border-color:var(--green-dim);transform:translateY(-2px)}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .thumb-label{position:absolute;bottom:0;left:0;right:0;background:rgba(6,8,9,.75);font-size:.48rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:.2rem 0}
+    /* COUNTDOWN */
+    .countdown-band{background:linear-gradient(90deg,var(--dark),#0a0d08,var(--dark));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;position:relative;z-index:1}
+    .countdown-label{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+    .countdown-units{display:flex;gap:1.2rem;align-items:center}
+    .countdown-unit{text-align:center}
+    .countdown-num{font-family:var(--font-display);font-size:3.5rem;color:var(--white);line-height:1;text-shadow:0 0 20px rgba(255,45,45,.4);display:block}
+    .countdown-sep{font-family:var(--font-display);font-size:3rem;color:var(--red);animation:blink 1s step-end infinite}
+    .countdown-sublabel{font-size:.6rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+    .stock-counter{text-align:center}
+    .stock-num{font-family:var(--font-display);font-size:3.5rem;color:var(--green);line-height:1;text-shadow:0 0 30px var(--green);display:block;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+    .stock-num.bump{transform:scale(1.25)}
+    .stock-bar-wrap{width:160px;height:4px;background:var(--border);border-radius:2px;margin:.5rem auto 0}
+    .stock-bar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--green));transition:width 1s}
+    /* SPECS */
+    .specs{padding:6rem 4rem;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+    h2{font-family:var(--font-display);font-size:clamp(2rem,5vw,4rem);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
+    h2 .green{color:var(--green)} h2 .red{color:var(--red)}
+    .section-sub{color:var(--muted);font-size:.9rem;margin-bottom:3rem}
+    .specs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+    .spec-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.8rem;transition:border-color .25s,transform .25s}
+    .spec-card:hover{border-color:var(--green);transform:translateY(-4px)}
+    .spec-card:nth-child(even):hover{border-color:var(--red)}
+    .spec-icon{font-size:2rem;margin-bottom:1rem}
+    .spec-value{font-family:var(--font-display);font-size:2.4rem;color:var(--green);line-height:1}
+    .spec-card:nth-child(even) .spec-value{color:var(--red)}
+    .spec-name{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--white);margin:.3rem 0}
+    .spec-desc{font-size:.8rem;color:var(--muted);line-height:1.5}
+    /* LIVRAISON */
+    .livraison{padding:4rem;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+    .zones-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:2rem}
+    .zone-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.2rem;text-align:center;transition:border-color .2s,transform .2s}
+    .zone-card:hover{border-color:var(--green);transform:translateY(-3px)}
+    .zone-icon{font-size:1.5rem;margin-bottom:.5rem}
+    .zone-name{font-weight:700;font-size:.9rem;color:var(--white)}
+    .zone-delay{font-size:.75rem;color:var(--green);margin-top:.2rem}
+    /* ECO */
+    .eco-section{background:linear-gradient(135deg,#070f09,#0f0a0a);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 4rem;position:relative;overflow:hidden;z-index:1}
+    .eco-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+    .eco-list{list-style:none;display:flex;flex-direction:column;gap:1.2rem}
+    .eco-item{display:flex;align-items:flex-start;gap:1rem;font-size:.9rem;line-height:1.6;color:var(--muted)}
+    .eco-item::before{content:'✓';color:var(--green);font-weight:900;min-width:20px}
+    .eco-item strong{color:var(--white)}
+    .eco-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .eco-stat{background:rgba(0,255,127,.05);border:1px solid rgba(0,255,127,.15);border-radius:8px;padding:1.5rem;text-align:center}
+    .eco-stat:nth-child(even){background:rgba(255,45,45,.05);border-color:rgba(255,45,45,.15)}
+    .eco-stat-val{font-family:var(--font-display);font-size:2.8rem;color:var(--green)}
+    .eco-stat:nth-child(even) .eco-stat-val{color:var(--red)}
+    .eco-stat-label{font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+    /* ATHLETES */
+    .athletes{padding:5rem 4rem;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+    .testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem}
+    .testimonial-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:border-color .25s}
+    .testimonial-card:hover{border-color:var(--red)}
+    .testimonial-stars{color:var(--green);font-size:1.1rem;margin-bottom:1rem}
+    .testimonial-text{font-size:.9rem;line-height:1.7;color:var(--muted);font-style:italic;margin-bottom:1.5rem}
+    .testimonial-author{display:flex;align-items:center;gap:1rem}
+    .author-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--green));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.1rem;color:var(--black)}
+    .author-name{font-weight:700;font-size:.9rem}
+    .author-role{font-size:.75rem;color:var(--muted)}
+    /* URGENCY CTA */
+    .urgency-cta{background:linear-gradient(135deg,#070f09,#110808);border-top:1px solid rgba(255,45,45,.2);padding:5rem 2rem;text-align:center;position:relative;z-index:1}
+    .urgency-cta h2{margin-bottom:1rem;font-size:clamp(2rem,6vw,4.5rem)}
+    .urgency-sub{color:var(--muted);margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto}
+    .btn-reserve-lg{display:inline-flex;align-items:center;gap:1rem;background:linear-gradient(90deg,var(--green),#00e070);color:var(--black);font-family:var(--font-display);font-size:1.6rem;letter-spacing:.1em;text-transform:uppercase;padding:1.3rem 4rem;border:none;border-radius:4px;cursor:none;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+    .btn-reserve-lg:hover{transform:translateY(-3px);box-shadow:0 12px 60px rgba(0,255,127,.6)}
+    .trust-badges{display:flex;align-items:center;justify-content:center;gap:2rem;margin-top:2rem;flex-wrap:wrap}
+    .badge{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:.4rem}
+    .badge-icon{color:var(--green)}
+    /* TOAST */
+    .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card);border:1px solid var(--green);border-radius:8px;padding:1rem 2rem;font-size:.85rem;color:var(--white);z-index:1000;transition:transform .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 32px rgba(0,255,127,.2);display:flex;align-items:center;gap:.8rem}
+    .toast.urgent{border-color:var(--red);box-shadow:0 8px 32px rgba(255,45,45,.2)}
+    .toast.show{transform:translateX(-50%) translateY(0)}
+    .toast-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse-badge 1.5s infinite}
+    .toast.urgent .toast-dot{background:var(--red)}
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    /* FOOTER */
+    footer{padding:2rem;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:.75rem;letter-spacing:.06em;position:relative;z-index:1}
+    footer .g{color:var(--green)} footer .r{color:var(--red)}
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;padding:6rem 1.5rem 3rem;text-align:center}
+      .hero-desc{margin:0 auto 2rem}
+      .btn-reserve{margin:0 auto}
+      .hero-visual{order:-1}
+      .eco-inner{grid-template-columns:1fr;gap:2rem}
+      .specs,.athletes,.eco-section,.urgency-cta,.livraison{padding:4rem 1.5rem}
+      header{padding:.8rem 1.2rem}
+      .countdown-band{gap:1.5rem}
+      .size-grid{justify-content:center}
+      .hero-action{align-items:center}
+      .pay-badges{justify-content:center}
+      body{cursor:auto}
+      .cursor{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <div class="toast-dot"></div>
+    <span id="toast-msg">Quelqu'un vient de réserver sa paire !</span>
+  </div>
+
+  <header>
+    <div class="logo">VELOCITY<span>.</span></div>
+    <div class="nav-badge">🟢 Drop Live — Dakar</div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="hero-eyebrow">Édition limitée — 500 paires · Sénégal</div>
+      <h1 id="hero-title">AERO<span class="ag">GREEN</span><span class="ar">1.0</span></h1>
+      <p class="hero-desc">La sneaker de performance la plus légère jamais conçue par Velocity.<br><strong>Semelle bio-rebond 40%</strong>, upper recyclé 100%, <strong>178g seulement</strong>. Disponible partout au Sénégal — livraison express Dakar.</p>
+      <div class="hero-action">
+        <div class="price-tag">
+          <span class="price-amount">159 000</span>
+          <span class="price-currency">FCFA</span>
+          <span class="price-note">Livraison offerte à Dakar · Retour 30j</span>
+        </div>
+        <div>
+          <div class="size-label" id="size-label">Choisir votre pointure (EU)</div>
+          <div class="size-grid" role="group" aria-labelledby="size-label">
+            <button class="size-btn" data-size="38">38</button>
+            <button class="size-btn" data-size="39">39</button>
+            <button class="size-btn" data-size="40">40</button>
+            <button class="size-btn" data-size="41">41</button>
+            <button class="size-btn" data-size="42">42</button>
+            <button class="size-btn" data-size="43">43</button>
+            <button class="size-btn" data-size="44">44</button>
+            <button class="size-btn" data-size="45">45</button>
+          </div>
+        </div>
+        <button class="btn-reserve" id="cta-hero">⚡ RÉSERVER MA PAIRE</button>
+        <div class="pay-badges">
+          <div class="pay-badge wave">💙 Wave</div>
+          <div class="pay-badge orange">🟠 Orange Money</div>
+          <div class="pay-badge">💵 Cash livraison</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="gallery-wrap">
+        <div class="gallery-main">
+          <span class="gallery-badge">Drop Live</span>
+          <img src="sneaker.jpg" id="main-img" alt="Velocity Aero-Green 1.0" width="500" height="600" />
+          <div class="gallery-num" id="gallery-num">N° —/500</div>
+        </div>
+        <div class="gallery-thumbs">
+          <div class="thumb active" data-src="sneaker.jpg" data-alt="Vue côté" tabindex="0">
+            <img src="sneaker.jpg" alt="Côté" /><span class="thumb-label">Côté</span>
+          </div>
+          <div class="thumb" data-src="sneaker.jpg" data-alt="Vue semelle" tabindex="0">
+            <img src="sneaker.jpg" alt="Semelle" style="filter:brightness(.7) hue-rotate(20deg)" /><span class="thumb-label">Semelle</span>
+          </div>
+          <div class="thumb" data-src="sneaker.jpg" data-alt="Vue arrière" tabindex="0">
+            <img src="sneaker.jpg" alt="Arrière" style="filter:brightness(.6) saturate(1.4) hue-rotate(-15deg)" /><span class="thumb-label">Arrière</span>
+          </div>
+          <div class="thumb" data-src="sneaker.jpg" data-alt="Vue détail" tabindex="0">
+            <img src="sneaker.jpg" alt="Détail" style="filter:brightness(.8) contrast(1.2) saturate(1.5)" /><span class="thumb-label">Détail</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="countdown-band">
+    <div><div class="countdown-label">⏱ Fin du drop dans</div></div>
+    <div class="countdown-units" role="timer">
+      <div class="countdown-unit"><span class="countdown-num" id="cd-h">11</span><span class="countdown-sublabel">heures</span></div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-m">59</span><span class="countdown-sublabel">minutes</span></div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit"><span class="countdown-num" id="cd-s">00</span><span class="countdown-sublabel">secondes</span></div>
+    </div>
+    <div class="stock-counter" aria-live="polite">
+      <span class="stock-num" id="stock-num">500</span>
+      <span class="countdown-sublabel">paires restantes</span>
+      <div class="stock-bar-wrap"><div class="stock-bar" id="stock-bar" style="width:100%"></div></div>
+    </div>
+  </div>
+
+  <section class="specs reveal">
+    <h2>POURQUOI <span class="green">AERO</span><span class="red">-GREEN ?</span></h2>
+    <p class="section-sub">Chaque gramme compte. Pensée pour les terrains de Dakar.</p>
+    <div class="specs-grid">
+      <div class="spec-card"><div class="spec-icon">⚡</div><div class="spec-value">178g</div><div class="spec-name">Poids total</div><div class="spec-desc">30% plus légère que la moyenne. Idéale pour les terrains sénégalais.</div></div>
+      <div class="spec-card"><div class="spec-icon">🌿</div><div class="spec-value">100%</div><div class="spec-name">Upper recyclé</div><div class="spec-desc">Fibre bio-synthétique résistante à la chaleur et à la poussière du Sahel.</div></div>
+      <div class="spec-card"><div class="spec-icon">🔋</div><div class="spec-value">+40%</div><div class="spec-name">Bio-rebond</div><div class="spec-desc">Semelle PEBA bio-sourcée. 92% restitution d'énergie même sur bitume chaud.</div></div>
+      <div class="spec-card"><div class="spec-icon">🎯</div><div class="spec-value">500</div><div class="spec-name">Exemplaires</div><div class="spec-desc">Édition limitée. Numérotée à la main. Certificat d'authenticité inclus.</div></div>
+      <div class="spec-card"><div class="spec-icon">💳</div><div class="spec-value">Wave</div><div class="spec-name">Paiement mobile</div><div class="spec-desc">Wave, Orange Money ou cash à la livraison. Simple et sécurisé.</div></div>
+    </div>
+  </section>
+
+  <section class="livraison reveal">
+    <h2>LIVRAISON <span class="green">DAKAR</span> & <span class="red">SÉNÉGAL</span></h2>
+    <p class="section-sub">Livraison express disponible à Dakar et dans toutes les régions.</p>
+    <div class="zones-grid">
+      <div class="zone-card"><div class="zone-icon">📍</div><div class="zone-name">Point E</div><div class="zone-delay">24h — Gratuit</div></div>
+      <div class="zone-card"><div class="zone-icon">📍</div><div class="zone-name">Sacré-Cœur</div><div class="zone-delay">24h — Gratuit</div></div>
+      <div class="zone-card"><div class="zone-icon">📍</div><div class="zone-name">Mermoz</div><div class="zone-delay">24h — Gratuit</div></div>
+      <div class="zone-card"><div class="zone-icon">📍</div><div class="zone-name">Plateau</div><div class="zone-delay">24h — Gratuit</div></div>
+      <div class="zone-card"><div class="zone-icon">📍</div><div class="zone-name">Almadies</div><div class="zone-delay">24h — Gratuit</div></div>
+      <div class="zone-card"><div class="zone-icon">📍</div><div class="zone-name">Pikine</div><div class="zone-delay">48h — 2 000 FCFA</div></div>
+      <div class="zone-card"><div class="zone-icon">📍</div><div class="zone-name">Thiès</div><div class="zone-delay">48h — 3 000 FCFA</div></div>
+      <div class="zone-card"><div class="zone-icon">📍</div><div class="zone-name">Saint-Louis</div><div class="zone-delay">3–4j — 5 000 FCFA</div></div>
+    </div>
+  </section>
+
+  <section class="eco-section reveal">
+    <div class="eco-inner">
+      <div>
+        <h2>ENGAGEMENT <span class="green">ÉCO</span></h2>
+        <p class="section-sub">La performance ne doit pas coûter la planète.</p>
+        <ul class="eco-list">
+          <li class="eco-item"><strong>Upper fibres 100% recyclées</strong> — résistant à la chaleur sénégalaise.</li>
+          <li class="eco-item"><strong>Semelle bio-sourcée PEBA</strong> — biodégradable en fin de vie.</li>
+          <li class="eco-item"><strong>Emballage zéro plastique</strong> — carton FSC, encre végétale.</li>
+          <li class="eco-item"><strong>Programme "Reborn"</strong> — ramenez votre paire usagée, obtenez -15 000 FCFA.</li>
+          <li class="eco-item"><strong>Fabriquée éthiquement</strong> — usine certifiée B-Corp.</li>
+        </ul>
+      </div>
+      <div class="eco-stat-grid">
+        <div class="eco-stat"><div class="eco-stat-val">92%</div><div class="eco-stat-label">Matériaux recyclés</div></div>
+        <div class="eco-stat"><div class="eco-stat-val">0</div><div class="eco-stat-label">Plastique emballage</div></div>
+        <div class="eco-stat"><div class="eco-stat-val">-8°C</div><div class="eco-stat-label">CO₂ vs standard</div></div>
+        <div class="eco-stat"><div class="eco-stat-val">B</div><div class="eco-stat-label">Corp Certified</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="athletes reveal">
+    <h2>ILS <span class="green">COURENT</span> AVEC</h2>
+    <p class="section-sub">Des athlètes sénégalais de haut niveau ont testé les prototypes.</p>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Depuis que je cours avec les Aero-Green, mes séances sur la VDN sont une autre dimension. Légèreté incroyable même par 38°C à Dakar. Je ne changerai plus jamais."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MN</div>
+          <div><div class="author-name">Mohamed Ndiaye</div><div class="author-role">Sprinteur · Dakar Athlétisme Club</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"J'ai porté ces chaussures pour le semi-marathon de Saly. Record battu de 4 minutes. La semelle PEBA sur le goudron chaud de Thiès, c'est vraiment du jamais vu."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">OF</div>
+          <div><div class="author-name">Oumar Fall</div><div class="author-role">Marathonien · Thiès Running Team</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Le style est unique. Tout le monde me demande où j'ai trouvé ça à Sacré-Cœur. Paiement Wave en 30 secondes, livraison le lendemain à Mermoz. Parfait !"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ID</div>
+          <div><div class="author-name">Issa Diallo</div><div class="author-role">Coach fitness · Almadies Sport Center</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="urgency-cta reveal">
+    <h2>500 PAIRES. <span class="red">UNE SEULE CHANCE.</span></h2>
+    <p class="urgency-sub">Quand elles seront épuisées, pas de réassort au Sénégal. Paiement Wave ou Orange Money en 30 secondes.</p>
+    <button class="btn-reserve-lg" id="cta-footer">⚡ JE RÉSERVE — 159 000 FCFA</button>
+    <div class="trust-badges">
+      <div class="badge"><span class="badge-icon">💙</span> Wave accepté</div>
+      <div class="badge"><span class="badge-icon">🟠</span> Orange Money</div>
+      <div class="badge"><span class="badge-icon">🚚</span> Livraison Dakar 24h</div>
+      <div class="badge"><span class="badge-icon">↩️</span> Retour 30 jours</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <span class="g">VELOCITY</span><span class="r">.</span> — Dakar, Sénégal · Mentions légales · CGV · Contact : <span class="g">+221 77 000 00 00</span></p>
+  </footer>
+
+  <script>
+  (function(){
+    const cursor=document.getElementById('cursor');
+    document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
+    document.querySelectorAll('button,a').forEach(el=>{el.addEventListener('mouseenter',()=>cursor.classList.add('expanded'));el.addEventListener('mouseleave',()=>cursor.classList.remove('expanded'))});
+    let selectedSize=null;
+    document.querySelectorAll('.size-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');selectedSize=btn.dataset.size});
+    });
+    const dropEnd=new Date();dropEnd.setHours(dropEnd.getHours()+12,dropEnd.getMinutes(),0,0);
+    function updateCountdown(){const diff=Math.max(0,dropEnd-new Date());document.getElementById('cd-h').textContent=String(Math.floor(diff/3600000)).padStart(2,'0');document.getElementById('cd-m').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');document.getElementById('cd-s').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0')}
+    setInterval(updateCountdown,1000);updateCountdown();
+    let stock=500;
+    const stockEl=document.getElementById('stock-num'),stockBar=document.getElementById('stock-bar');
+    function decrementStock(){if(stock<=0)return;stock--;stockEl.textContent=stock;stockEl.classList.add('bump');setTimeout(()=>stockEl.classList.remove('bump'),350);stockBar.style.width=(stock/500*100)+'%';const names=['Mohamed','Oumar','Issa','Abdoul','Thierno','Ibrahima','Cheikh','Mamadou','Pape','Aliou'];const cities=['Point E','Sacré-Cœur','Mermoz','Almadies','Plateau','Pikine','Thiès','Saint-Louis','Ziguinchor'];showToast(names[Math.floor(Math.random()*names.length)]+'. de '+cities[Math.floor(Math.random()*cities.length)]+' vient de réserver ! ('+stock+' paires restantes)',false)}
+    const toast=document.getElementById('toast'),toastMsg=document.getElementById('toast-msg');let toastTimer;
+    function showToast(msg,urgent=false){clearTimeout(toastTimer);toastMsg.textContent=msg;toast.classList.toggle('urgent',urgent);toast.classList.add('show');toastTimer=setTimeout(()=>toast.classList.remove('show'),4200)}
+    function scheduleNext(){setTimeout(()=>{decrementStock();scheduleNext()},(8+Math.random()*14)*1000)}scheduleNext();
+    function handleReserve(){
+      if(!selectedSize){showToast('⚠️ Veuillez d\'abord choisir votre pointure !',true);document.querySelector('.size-grid').scrollIntoView({behavior:'smooth',block:'center'});return}
+      decrementStock();showToast('✅ Taille '+selectedSize+' — Redirection vers le paiement...');
+      localStorage.setItem('vl_size',selectedSize);localStorage.setItem('vl_stock',stock);
+      setTimeout(()=>{window.location.href='paiement.html?size='+selectedSize+'&stock='+stock},1400)
+    }
+    document.getElementById('cta-hero').addEventListener('click',handleReserve);
+    document.getElementById('cta-footer').addEventListener('click',()=>{if(!selectedSize){document.querySelector('.hero').scrollIntoView({behavior:'smooth'});showToast('⚠️ Choisissez votre pointure en haut de page.',true);return}handleReserve()});
+    document.querySelectorAll('.thumb').forEach(thumb=>{
+      function activate(){document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));thumb.classList.add('active');const img=document.getElementById('main-img');img.style.opacity='0';img.style.transform='scale(1.03)';setTimeout(()=>{img.src=thumb.dataset.src;img.alt=thumb.dataset.alt;img.style.opacity='1';img.style.transform='scale(1)'},180)}
+      thumb.addEventListener('click',activate);thumb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')activate()});
+    });
+    const mi=document.getElementById('main-img');if(mi)mi.style.transition='opacity .18s,transform .18s';
+    const gn=document.getElementById('gallery-num');if(gn)gn.textContent='N° '+(Math.floor(Math.random()*500)+1)+'/500';
+    const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  })();
+  </script>
+</body>
+</html>
